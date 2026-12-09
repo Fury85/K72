@@ -7,43 +7,46 @@ import { NavbarContext } from "../../context/NavContext";
 const FullScreenNav = () => {
   const fullNavLinksRef = useRef(null);
   const fullScreenRef = useRef(null);
-
+  const tl = useRef(null);
   const [navOpen, setnavOpen] = useContext(NavbarContext);
 
-  (useGSAP(function () {
-    const tl = gsap.timeline();
+  useGSAP(() => {
+    const el = fullScreenRef.current;
 
-    tl.from(".stairing", {
-      height: 0,
-      stagger: {
-        amount: -0.25,
+    tl.current = gsap.timeline({
+      paused: true,
+      onStart: () => {
+        el.style.display = "block";
+      },
+      onReverseComplete: () => {
+        el.style.display = "none";
       },
     });
 
-    tl.from(".link", {
+    tl.current.from(".stairing", {
+      height: 0,
+      stagger: { amount: -0.2 },
+    });
+
+    tl.current.from(".link", {
       opacity: 0,
       rotateX: 90,
-      stagger: {
-        amount: 0.25,
-      },
+      stagger: { amount: -0.2 },
     });
 
-    tl.pause();
+    tl.current.from(".navlink", { opacity: 0 });
+  }, []);
 
-    if (navOpen) {
-      fullScreenRef.current.style.display = "block";
-      tl.play();
-    } else {
-      fullScreenRef.current.style.display = "none";
-      tl.reverse();
-    }
-  }),
-    [navOpen]);
+  useGSAP(() => {
+    if (navOpen) tl.current.play();
+    else tl.current.reverse();
+  }, [navOpen]);
+
   return (
     <div
       ref={fullScreenRef}
-      id="full-screen"
-      className="h-screen w-full overflow-x-hidden absolute bg-black z-50"
+      id="fullscreennav"
+      className="fullscreennav hidden h-screen w-full overflow-x-hidden absolute z-50"
     >
       <div className="h-screen w-full fixed">
         <div className="h-full w-full flex">
@@ -56,7 +59,7 @@ const FullScreenNav = () => {
       </div>
 
       <div ref={fullNavLinksRef} className="relative">
-        <div className="flex w-full justify-between items-start p-3">
+        <div className="navlink flex w-full justify-between items-start p-3">
           <div>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -80,7 +83,6 @@ const FullScreenNav = () => {
           >
             <div className="h-36 w-0.5 absolute -rotate-45 origin-top bg-white"></div>
             <div className="h-36 w-0.5 absolute rotate-45 right-0 origin-top bg-white"></div>
-            <div></div>
           </div>
         </div>
 

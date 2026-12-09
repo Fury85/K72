@@ -9,8 +9,8 @@ const Navbar = () => {
       <div className="p-3">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="103"
-          height="44"
+          width="118"
+          height="52"
           viewBox="0 0 103 44"
         >
           <path
