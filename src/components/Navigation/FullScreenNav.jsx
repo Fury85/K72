@@ -106,7 +106,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND.jpg"
+                  src="/Img/caseStudies iA_BRAND.jpg"
                   alt=""
                 />
               </div>
@@ -125,7 +125,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND.jpg"
+                  src="/Img/caseStudies iA_BRAND.jpg"
                   alt=""
                 />
               </div>
@@ -143,7 +143,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/CAMILLE_480X640_2.jpg"
+                  src="/Img/CAMILLE_480X640_2.jpg"
                   alt=""
                 />
                 <h2 className="whitespace-nowrap font-lausanne font-semibold leading-[0.8] pt-4 text-center text-[8vw] uppercase">
@@ -151,7 +151,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/Isa_640X960.jpg"
+                  src="/Img/Isa_640X960.jpg"
                   alt=""
                 />
               </div>
@@ -162,7 +162,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/CAMILLE_480X640_2.jpg"
+                  src="/Img/CAMILLE_480X640_2.jpg"
                   alt=""
                 />
                 <h2 className="whitespace-nowrap font-lausanne font-semibold leading-[0.8] pt-4 text-center text-[8vw] uppercase">
@@ -170,7 +170,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/Isa_640X960.jpg"
+                  src="/Img/Isa_640X960.jpg"
                   alt=""
                 />
               </div>
@@ -196,7 +196,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND.jpg"
+                  src="/Img/caseStudies iA_BRAND.jpg"
                   alt=""
                 />
               </div>
@@ -215,7 +215,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND.jpg"
+                  src="/Img/caseStudies iA_BRAND.jpg"
                   alt=""
                 />
               </div>
@@ -233,7 +233,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND 2.jpg"
+                  src="/Img/caseStudies iA_BRAND 2.jpg"
                   alt=""
                 />
                 <h2 className="whitespace-nowrap font-lausanne font-semibold leading-[0.8] pt-4 text-center text-[8vw] uppercase">
@@ -241,7 +241,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND 3.gif"
+                  src="/Img/caseStudies iA_BRAND 3.gif"
                   alt=""
                 />
               </div>
@@ -252,7 +252,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND 2.jpg"
+                  src="/Img/caseStudies iA_BRAND 2.jpg"
                   alt=""
                 />
                 <h2 className="whitespace-nowrap font-lausanne font-semibold leading-[0.8] pt-4 text-center text-[8vw] uppercase">
@@ -260,7 +260,7 @@ const FullScreenNav = () => {
                 </h2>
                 <img
                   className="h-20 w-56 shrink-0 rounded-full object-cover"
-                  src="../../../public/Img/caseStudies iA_BRAND 3.gif"
+                  src="/Img/caseStudies iA_BRAND 3.gif"
                   alt=""
                 />
               </div>
