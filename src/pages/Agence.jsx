@@ -18,8 +18,11 @@ const imageArray = [
 
 const Agence = () => {
   const sectionRef = useRef(null);
+  const boxRef = useRef(null);
   const imageRef = useRef(null);
+  const textRef = useRef(null);
 
+  // saari images pehle se load, taake badalte waqt blink na ho
   useEffect(() => {
     imageArray.forEach((src) => {
       const img = new Image();
@@ -27,64 +30,79 @@ const Agence = () => {
     });
   }, []);
 
-  useGSAP(() => {
-    ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: "top top",
-      end: "bottom bottom",
-      onUpdate: (self) => {
-        const index = Math.min(
-          Math.floor(self.progress * imageArray.length),
-          imageArray.length - 1,
+  useGSAP(
+    () => {
+      // image ko paragraph tak kitna neeche jaana hai
+      const distance = () =>
+        Math.max(
+          0,
+          textRef.current.offsetTop -
+            boxRef.current.offsetTop -
+            boxRef.current.offsetHeight -
+            24,
         );
-        const nextSrc = imageArray[index];
 
-        if (imageRef.current && imageRef.current.src !== nextSrc) {
-          imageRef.current.src = nextSrc;
-        }
-      },
-    });
-  });
+      gsap.to(boxRef.current, {
+        y: distance,
+        ease: "none",
+        scrollTrigger: {
+          start: 0,
+          end: () => "+=" + distance(),
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const index = Math.min(
+              Math.floor(self.progress * imageArray.length),
+              imageArray.length - 1,
+            );
+            imageRef.current.src = imageArray[index];
+          },
+        },
+      });
+
+      // font load hone par text ki jagah badalti hai, dobara calculate karo
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    },
+    { scope: sectionRef },
+  );
 
   return (
-    <div className="parent">
-      <div
-        ref={sectionRef}
-        id="section-1"
-        className="relative py-1 text-black min-h-[110vh]"
-      >
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="sticky top-[15vh] mt-[30vh] ml-[26vw] h-[20vw] w-[15vw] rounded-4xl overflow-hidden">
-            <img
-              ref={imageRef}
-              className="h-full w-full object-cover"
-              src={imageArray[0]}
-              alt=""
-            />
-          </div>
+    <div className="bg-white text-black">
+      <div ref={sectionRef} className="relative">
+        {/* image: peeche (z-0) */}
+        <div
+          ref={boxRef}
+          className="absolute z-0 top-[30vh] left-[22vw] md:left-[30vw] lg:left-[26vw] w-[55vw] md:w-[35vw] lg:w-[18vw] aspect-[3/4] rounded-3xl overflow-hidden"
+        >
+          <img
+            ref={imageRef}
+            className="h-full w-full object-cover"
+            src={imageArray[0]}
+            alt=""
+          />
         </div>
 
-        <div className="relative font-[font2]">
-          <div className="mt-[55vh]">
-            <h1 className="text-[20vw] leading-[16vw] text-center uppercase">
-              Soixan7e <br /> Douze
-            </h1>
-          </div>
+        {/* text: aage (z-10) */}
+        <div className="relative z-10 font-lausanne pointer-events-none">
+          <h1 className="pt-[55vh] text-[20vw] leading-[16vw] text-center uppercase">
+            Soixan7e <br /> Douze
+          </h1>
 
-          <div className="pl-[50%] indent-[10em] mt-20">
-            <p className="text-4xl ">
-              Notre curiosité nourrit notre créativité. On reste humbles et on
-              dit non aux gros egos, même le vôtre. Une marque est vivante. Elle
-              a des valeurs, une personnalité, une histoire. Si on oublie ça, on
-              peut faire de bons chiffres à court terme, mais on la tue à long
-              terme. C’est pour ça qu’on s’engage à donner de la perspective,
-              pour bâtir des marques influentes.
-            </p>
-          </div>
+          <p
+            ref={textRef}
+            className="mt-[90vh] px-3 pb-20 md:pl-[40%] lg:pl-[50%] indent-[4em] md:indent-[10em] text-xl md:text-2xl lg:text-4xl"
+          >
+            Notre curiosité nourrit notre créativité. On reste humbles et on dit
+            non aux gros egos, même le vôtre. Une marque est vivante. Elle a des
+            valeurs, une personnalité, une histoire. Si on oublie ça, on peut
+            faire de bons chiffres à court terme, mais on la tue à long terme.
+            C’est pour ça qu’on s’engage à donner de la perspective, pour bâtir
+            des marques influentes.
+          </p>
         </div>
       </div>
 
-      <div className="section-2 h-screen"></div>
+      <div className="h-screen"></div>
     </div>
   );
 };

@@ -1,5 +1,3 @@
-import React from "react";
-
 const Video = () => {
   return (
     <div className="h-full w-full">
@@ -8,7 +6,8 @@ const Video = () => {
         autoPlay
         loop
         muted
-        src="../../../public/video.mp4"
+        playsInline
+        src="/video.mp4"
       ></video>
     </div>
   );

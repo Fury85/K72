@@ -19,8 +19,10 @@
   --font-lausanne: "Lausanne", sans-serif;
 }
 
+html,
 body {
   overflow-x: hidden;
+  width: 100%;
 }
 
 .moveX {
@@ -41,10 +43,13 @@ body {
 
 .moveLink {
   opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.link:hover .moveLink {
+.link:hover .moveLink,
+.link:active .moveLink {
   opacity: 1;
-  transition: all ease 0.3s;
+  pointer-events: auto;
   cursor: pointer;
 }
